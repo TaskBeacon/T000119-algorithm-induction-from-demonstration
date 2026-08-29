@@ -1,0 +1,196 @@
+subinfo_fields:
+  - name: subject_id
+    type: int
+    constraints: {min: 101, max: 999, digits: 3}
+
+subinfo_mapping:
+  subject_id: 被试编号（三位数字）
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: "{field} 输入无效"
+
+window:
+  size: [1280, 800]
+  units: pix
+  screen: 0
+  bg_color: "#F7F3E8"
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+
+task:
+  task_name: Algorithm Induction from Demonstration
+  task_version: 0.1.0
+  save_path: ./outputs/qa
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  seed_mode: same_within_sub
+  overall_seed: 119026
+  total_blocks: 2
+  total_trials: 11
+  trial_per_block: 6
+  trials_per_block: 6
+  conditions: [sort, double, hitch, copy, translate, integrate, extend]
+  condition_weights: null
+  action_algorithms: [sort, double, hitch]
+  action_demo_steps: 4
+  action_response_steps: 8
+  pattern_names: [alternate, grow]
+  generalization_conditions: [copy, translate, integrate, extend]
+  extend_length: 12
+  continue_key: space
+  key_list: [space]
+  response_mode: pointer
+  side_labels: {left: 左边篮子, right: 右边篮子}
+  generalization_labels:
+    copy: 照着样例摆出相同的图案
+    translate: 换一组图形，摆出样例的同伴图案
+    integrate: 使用全部图形，在更长的空位中摆出同伴图案
+    extend: 把同样的规律延伸到十二个空位
+  action_colors:
+    first: {name: red, color: "#D64545"}
+    second: {name: blue, color: "#2878D0"}
+    hitch: {name: black, color: "#111827"}
+  sample_alphabet:
+    A: {shape: triangle, color: "#3BA55C", line_color: "#1F5C35"}
+    B: {shape: diamond, color: "#2878D0", line_color: "#174A82"}
+    C: {shape: square, color: "#F59E42", line_color: "#9A5A18"}
+  transfer_alphabet:
+    A: {shape: circle, color: "#111827", line_color: "#111827"}
+    B: {shape: trapezoid, color: "#D64545", line_color: "#7D2323"}
+    C: {shape: diamond, color: "#FFFFFF", line_color: "#263238"}
+    D: {shape: pentagon, color: "#8B5CF6", line_color: "#50328F"}
+  pattern_bank:
+    alternate: {sample_code: ABAB, integrate_code: ABCABC}
+    mirror4: {sample_code: ABBA, integrate_code: ABCCBA}
+    hitch: {sample_code: ABCB, integrate_code: ABCBDB}
+    mirror6: {sample_code: ABCCBA, integrate_code: ABCDDCBA}
+    split: {sample_code: AAABBB, integrate_code: AAABBBCCC}
+    grow: {sample_code: ABBCCC, integrate_code: ABBCCCDDDD}
+  phase_order: [instruction, action_demo_step, action_continue, pattern_response, trial_iti, good_bye]
+  cognitive_domain: [program_induction, pattern_learning, generalization]
+  variant: baseline
+  delta: 0.0
+
+timing:
+  action_demo_step_s: 1.0
+  action_response_window_s: 50.0
+  pattern_response_window_s: 60.0
+  iti_s: 0.5
+
+stimuli:
+  instruction_text:
+    type: text
+    font: SimHei
+    text: |-
+      这个任务包含两个部分。
+
+      第一部分：请观察彩球被放进左右篮子的几步示范，然后按你发现的规律继续操作。
+      第二部分：请观察彩色图形的排列，用相同或新的图形摆出它的“同伴图案”。
+
+      任务不会告诉你规则，也不会显示正误。请根据示范独立判断。
+      用鼠标或触摸屏按先后顺序点击。按空格键继续。
+    color: "#182026"
+    height: 29
+    wrapWidth: 1050
+    pos: [0, 0]
+  action_block_intro:
+    type: text
+    font: SimHei
+    text: "第一部分：彩球动作\n\n每次先观察四步示范，再按相同规律继续八步。\n不要寻找文字提示；屏幕不会反馈正误。\n\n按空格键开始。"
+    color: "#182026"
+    height: 31
+    wrapWidth: 960
+    pos: [0, 0]
+  pattern_block_intro:
+    type: text
+    font: SimHei
+    text: "第二部分：图形迁移\n\n样例会一直显示在上方。请依次点击下方可用图形，填满规定数量的空位。\n有时图形会更换、增加，或空位会变长。请保持你发现的结构。\n\n按空格键开始。"
+    color: "#182026"
+    height: 30
+    wrapWidth: 1000
+    pos: [0, 0]
+  action_demo_header:
+    type: text
+    font: SimHei
+    text: "请仔细观察（第 {step}/{total} 步）"
+    color: "#182026"
+    height: 32
+    pos: [0, 330]
+  action_response_prompt:
+    type: text
+    font: SimHei
+    text: "请按刚才的规律继续八步（按动作顺序点击）"
+    color: "#182026"
+    height: 30
+    wrapWidth: 1000
+    pos: [0, 340]
+  bin_label: {type: text, font: SimHei, text: "", color: "#34444F", height: 27, pos: [0, 0]}
+  demo_side_label: {type: text, font: SimHei, text: "", color: "#56636B", height: 19, pos: [0, 0]}
+  count_label: {type: text, font: SimHei, text: "×{count}", color: "#34444F", height: 22, pos: [0, 0]}
+  bin_outline: {type: rect, width: 360, height: 330, fillColor: null, lineColor: "#607D8B", lineWidth: 4, pos: [0, 0]}
+  ball_template: {type: circle, radius: 20, fillColor: "#D64545", lineColor: "#263238", lineWidth: 2, pos: [0, 0]}
+  action_cell: {type: rect, width: 260, height: 64, fillColor: "#FFFFFF", lineColor: "#AAB7BF", lineWidth: 2, pos: [0, 0]}
+  action_highlight: {type: rect, width: 268, height: 72, fillColor: null, lineColor: "#E0A100", lineWidth: 5, pos: [0, 0]}
+  sample_header: {type: text, font: SimHei, text: 样例图案, color: "#182026", height: 28, pos: [0, 320]}
+  pattern_response_prompt: {type: text, font: SimHei, text: "{condition_label}", color: "#255F85", height: 26, wrapWidth: 1080, pos: [0, 145]}
+  response_header: {type: text, font: SimHei, text: 你的图案, color: "#182026", height: 25, pos: [0, 105]}
+  choice_header: {type: text, font: SimHei, text: 按顺序点击可用图形, color: "#56636B", height: 23, pos: [0, -125]}
+  slot_template: {type: rect, width: 58, height: 58, fillColor: "#FFFFFF", lineColor: "#9AA8B0", lineWidth: 2, pos: [0, 0]}
+  symbol_choice_cell: {type: rect, width: 142, height: 108, fillColor: "#FFFFFF", lineColor: "#AAB7BF", lineWidth: 2, pos: [0, 0]}
+  symbol_choice_highlight: {type: rect, width: 150, height: 116, fillColor: null, lineColor: "#E0A100", lineWidth: 5, pos: [0, 0]}
+  symbol_circle: {type: circle, radius: 28, fillColor: "#111827", lineColor: "#263238", lineWidth: 2, pos: [0, 0]}
+  symbol_square: {type: rect, width: 56, height: 56, fillColor: "#F59E42", lineColor: "#263238", lineWidth: 2, pos: [0, 0]}
+  symbol_polygon: {type: polygon, edges: 3, size: 56, fillColor: "#3BA55C", lineColor: "#263238", lineWidth: 2, pos: [0, 0]}
+  symbol_shape:
+    type: shape
+    vertices: [[-0.52, -0.42], [0.52, -0.42], [0.34, 0.42], [-0.34, 0.42]]
+    size: 56
+    closeShape: true
+    fillColor: "#D64545"
+    lineColor: "#263238"
+    lineWidth: 2
+    pos: [0, 0]
+  blank: {type: text, font: SimHei, text: "", color: "#182026", height: 1, pos: [0, 0]}
+  good_bye:
+    type: text
+    font: SimHei
+    text: "任务完成，感谢参与。\n\n按空格键退出。"
+    color: "#182026"
+    height: 32
+    pos: [0, 0]
+
+triggers:
+  map:
+    experiment_start: 1
+    block_start: 10
+    action_demo_onset: 20
+    action_response_onset: 30
+    pointer_select: 31
+    response_complete: 32
+    response_timeout: 33
+    pattern_response_onset: 40
+    trial_iti: 50
+    block_end: 90
+    experiment_end: 99
+  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}
+
+qa:
+  output_dir: outputs/qa
+  enable_scaling: true
+  timing_scale: 0.05
+  min_frames: 1
+  strict: false
+  max_wait_s: 30.0
+  acceptance_criteria:
+    required_columns: [trial_id, block_id, task_family, condition, condition_id, response_length, expected_response, selected_sequence, position_accuracy, edit_distance, exact_match, timed_out]
+    expected_trial_count: 11
+    triggers_required: true
+
+responder:
+  type: responders.task_sampler:TaskSamplerResponder
+  kwargs: {continue_key: space, error_rate: 0.0, timeout_rate: 0.0, first_selection_rt_s: 0.08, inter_selection_s: 0.05}

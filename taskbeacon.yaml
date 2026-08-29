@@ -1,0 +1,19 @@
+id: T000119
+slug: algorithm-induction-from-demonstration
+title: Algorithm Induction from Demonstration
+acquisition: behavior
+variant: baseline
+cognitive_domain: [learning, program-induction, pattern-generalization]
+maturity: smoke_tested
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: psyflow
+  entrypoint: main.py
+language: Chinese
+canonical: true
+evidence:
+  - https://doi.org/10.1038/s41467-026-73029-9
+maintainer: [TaskBeacon]

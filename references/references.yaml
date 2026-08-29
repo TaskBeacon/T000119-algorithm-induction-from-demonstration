@@ -1,0 +1,28 @@
+task_id: T000119
+generated_at: '2026-08-29T09:05:32Z'
+selection_policy: provided_source_plus_supporting_literature
+citation_threshold: 100
+papers:
+- id: PITT2026
+  title: Children use algorithm induction to discover patterns in data
+  authors:
+  - Benjamin Pitt
+  - Elena Leib
+  - David O'Shaughnessy
+  - Charlene Gallardo
+  - Stephen Ferrigno
+  - Steven T. Piantadosi
+  year: 2026
+  journal: Nature Communications
+  doi_or_url: https://doi.org/10.1038/s41467-026-73029-9
+  citation_count: 0
+  is_high_impact: true
+  open_access: true
+  used_for:
+  - primary_protocol_source
+  - task_workflow
+  - stimulus_specification
+  - timing_parameters
+  parameter_bindings: {}
+  notes: Primary protocol source provided by the user; open-access article, Methods,
+    and Figures 2/4 define the implemented task.
